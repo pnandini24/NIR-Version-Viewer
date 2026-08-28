@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="NIR_Version_Viewer" Language="1033" Version="1.0.0.0" Manufacturer="HP Inc." UpgradeCode="a5331342-4470-41ef-b9f6-ffa6e5414618">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+		<Media Id="1" Cabinet="cab1.cab" EmbedCab="yes" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+		<Feature Id="ProductFeature" Title="NIR Version Viewer" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="INSTALLFOLDER" Name="NIR_Version_Viewer" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+			<Component Id="NIR_Version_Viewer" Guid="D17E808E-53A4-42ED-B459-CC94B8CFC77E">
+				<File Id="NIR_Version_Viewer" Name="VersionDetailsApp.exe" Source="C:\Users\nandinip\source\repos\VersionDetailsApp\VersionDetailsApp\bin\Debug\VersionDetailsApp.exe" />
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>
